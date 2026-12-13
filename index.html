@@ -519,6 +519,72 @@ footer {
   .art-card:nth-child(n) { grid-column: span 12; }
   .art-card:nth-child(n) .art-image { aspect-ratio: 4 / 5; }
 }
+
+/* ORIGINAL ARTWORK PROPORTIONS — never crop or stretch images */
+.hero-image {
+  height: auto;
+  min-height: 0;
+  background: transparent;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.art-image {
+  height: auto;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: transparent;
+}
+
+.art-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: none;
+}
+
+.art-card:hover .art-image img {
+  transform: none;
+}
+
+.about-image {
+  height: auto;
+  background: transparent;
+}
+
+.about-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Keep the full image visible on smaller screens as well */
+@media (max-width: 760px) {
+  .hero-image,
+  .about-image {
+    height: auto;
+  }
+
+  .art-image {
+    height: auto;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 430px) {
+  .art-image {
+    height: auto;
+    aspect-ratio: auto;
+  }
+}
+
 </style>
 </head>
 
